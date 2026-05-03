@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarTech - Energía Solar en Ciudad del Este</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Inter Tight', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#0E0E0E',
+                            white: '#F9FAFB',
+                            solar: '#FFD200',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-fade-in-left { animation: fadeInLeft 0.8s ease-out forwards; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .pixel-divider {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-brand-white text-brand-black font-sans selection:bg-brand-solar selection:text-brand-black">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-brand-white/80 backdrop-blur-md border-b border-black/5">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sun" class="text-brand-solar fill-brand-solar w-5 h-5"></i>
+                <span class="font-display font-semibold text-lg tracking-tight">SolarTech</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-1 bg-black/[0.03] p-1 rounded-full border border-black/[0.05]">
+                <a href="#inicio" class="px-4 py-1.5 rounded-full text-[12px] font-medium transition-all hover:bg-black/5">Inicio</a>
+                <a href="#servicios" class="px-4 py-1.5 rounded-full text-[12px] font-medium transition-all hover:bg-black/5">Servicios</a>
+                <a href="#sobre-nosotros" class="px-4 py-1.5 rounded-full text-[12px] font-medium transition-all hover:bg-black/5">Sobre Nosotros</a>
+                <a href="#testimonios" class="px-4 py-1.5 rounded-full text-[12px] font-medium transition-all hover:bg-black/5">Testimonios</a>
+            </div>
+
+            <a href="https://wa.me/595XXXXXXXXX" class="hidden md:flex items-center gap-2 bg-brand-black text-brand-white px-6 py-2.5 rounded-full text-xs font-semibold transition-transform active:scale-95">
+                Contacto
+            </a>
+
+            <button id="menu-btn" class="md:hidden">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-white border-b border-black/10 px-6 py-4 flex flex-col gap-4">
+            <a href="#inicio" class="text-sm font-medium">Inicio</a>
+            <a href="#servicios" class="text-sm font-medium">Servicios</a>
+            <a href="#sobre-nosotros" class="text-sm font-medium">Sobre Nosotros</a>
+            <a href="#testimonios" class="text-sm font-medium">Testimonios</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="inicio" class="max-w-7xl mx-auto px-6 pt-20 md:pt-32 pb-16">
+            <div class="grid md:grid-cols-[1.2fr_0.8fr] gap-12 items-start">
+                <div class="animate-fade-in-left">
+                    <h1 class="font-display font-semibold text-6xl md:text-8xl lg:text-[9.5rem] leading-[0.9] tracking-tighter">
+                        Reduce tu<br />
+                        factura eléctrica<br />
+                        <span class="text-brand-solar drop-shadow-sm">ahora</span>
+                    </h1>
+                    <div class="mt-10 flex flex-wrap gap-2">
+                        <div class="flex items-center gap-2 px-3 py-1.5 bg-black/[0.04] rounded-full">
+                            <div class="w-1.5 h-1.5 rounded-full bg-brand-solar"></div>
+                            <span class="text-[10px] font-semibold tracking-wide text-black/60">Sistema llave en mano</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-1.5 bg-black/[0.04] rounded-full">
+                            <div class="w-1.5 h-1.5 rounded-full bg-brand-solar"></div>
+                            <span class="text-[10px] font-semibold tracking-wide text-black/60">Instalación rápida</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-1.5 bg-black/[0.04] rounded-full">
+                            <div class="w-1.5 h-1.5 rounded-full bg-brand-solar"></div>
+                            <span class="text-[10px] font-semibold tracking-wide text-black/60">Garantía incluida</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-fade-in-up flex flex-col gap-8 md:pt-12" style="animation-delay: 0.2s;">
+                    <div class="space-y-4">
+                        <h2 class="text-2xl md:text-3xl font-medium tracking-tight">Hasta un 80% con energía solar</h2>
+                        <p class="text-black/50 text-sm md:text-base leading-relaxed max-w-md">
+                            Instalamos paneles solares en hogares y negocios en Ciudad del Este. Empieza a ahorrar desde el primer mes sin complicaciones.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/595XXXXXXXXX" class="group flex items-center gap-4 w-fit bg-brand-solar border border-black/5 pl-8 pr-3 py-3 rounded-full hover:bg-brand-black transition-all duration-500 hover:shadow-xl hover:shadow-brand-solar/20">
+                        <span class="text-sm font-medium group-hover:text-brand-white transition-colors">Solicitar cotización gratis</span>
+                        <div class="w-10 h-10 rounded-full bg-brand-black flex items-center justify-center group-hover:bg-brand-white transition-all duration-500 transform group-hover:rotate-45">
+                            <i data-lucide="arrow-right" class="text-brand-white group-hover:text-brand-black w-4 h-4"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Image -->
+        <section class="max-w-7xl mx-auto px-6 mb-24">
+            <div class="animate-fade-in-up relative aspect-[16/9] w-full rounded-[2.5rem] overflow-hidden shadow-2xl group" style="animation-delay: 0.4s;">
+                <img 
+                    src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6b?auto=format&fit=crop&q=80&w=2000" 
+                    alt="Instalación de paneles solares"
+                    class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-10 left-10 p-6 glass rounded-3xl flex items-center gap-4 animate-pulse">
+                    <div class="w-12 h-12 rounded-full bg-brand-solar flex items-center justify-center">
+                        <i data-lucide="sun" class="text-brand-black w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="text-white font-bold text-lg">Energía Limpia</div>
+                        <div class="text-white/60 text-xs tracking-wider uppercase font-medium">Ciudad del Este</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SOBRE NOSOTROS -->
+        <section id="sobre-nosotros" class="bg-brand-black text-brand-white py-32 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pixel-divider"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-20 items-start mb-24">
+                    <div class="reveal">
+                        <span class="text-brand-solar text-xs font-medium mb-4 block">Nuestra identidad</span>
+                        <h2 class="text-4xl md:text-6xl font-bold leading-none mb-8">Expertos en energía solar en Ciudad del Este</h2>
+                        <p class="text-white/60 text-lg leading-relaxed max-w-xl">
+                            Somos un equipo especializado en soluciones de energía solar diseñadas para maximizar tu ahorro y eficiencia. Nos encargamos de todo el proceso: desde el análisis de tu consumo hasta la instalación y puesta en marcha.
+                        </p>
+                        <div class="mt-8 flex gap-8">
+                            <div class="flex flex-col">
+                                <span class="text-4xl font-bold text-brand-solar">+100</span>
+                                <span class="text-[10px] opacity-40 font-medium tracking-tight uppercase">Instalaciones</span>
+                            </div>
+                            <div class="w-px h-12 bg-white/10"></div>
+                            <div class="flex flex-col">
+                                <span class="text-4xl font-bold text-brand-solar">80%</span>
+                                <span class="text-[10px] opacity-40 font-medium tracking-tight uppercase">Ahorro Promedio</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal bg-white/5 border border-white/10 p-12 rounded-[3.5rem] transform hover:scale-[1.02] transition-transform">
+                        <p class="text-white/80 leading-relaxed italic text-xl opacity-90">
+                            "Trabajamos con tecnología de alta calidad y un enfoque práctico: ayudarte a pagar menos electricidad sin complicarte con lo técnico."
+                        </p>
+                        <div class="mt-8 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-solar/20 flex items-center justify-center">
+                                <i data-lucide="sun" class="text-brand-solar w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">Misión SolarTech</div>
+                                <div class="text-xs opacity-40 font-medium tracking-tight">Sostenibilidad & Ahorro</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. SERVICIOS -->
+                <div id="servicios">
+                    <div class="h-px w-full bg-white/10 mb-20"></div>
+                    <div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16 reveal">
+                        <div>
+                            <span class="text-brand-solar text-xs font-medium mb-4 block">Qué hacemos</span>
+                            <h3 class="text-3xl md:text-5xl font-bold">Soluciones completas<br />en energía solar</h3>
+                        </div>
+                        <p class="text-white/40 text-sm max-w-xs text-right">Te guiamos paso a paso para que tomes la mejor decisión sin perder tiempo ni dinero.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="reveal bg-white/5 border border-white/10 p-10 rounded-[2.5rem] group hover:bg-white/10 transition-all cursor-pointer flex flex-col h-full">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-solar/20 flex items-center justify-center mb-10 group-hover:bg-brand-solar transition-colors">
+                                <i data-lucide="zap" class="text-brand-solar group-hover:text-brand-black transition-colors"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4">Instalación de paneles solares</h4>
+                            <p class="text-white/40 text-sm leading-relaxed mb-8 flex-grow">Diseñamos e instalamos sistemas adaptados a tu consumo para maximizar el ahorro.</p>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-brand-solar group-hover:translate-x-2 transition-transform">
+                                Saber más <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="reveal bg-white/5 border border-white/10 p-10 rounded-[2.5rem] group hover:bg-white/10 transition-all cursor-pointer flex flex-col h-full" style="transition-delay: 0.1s;">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-solar/20 flex items-center justify-center mb-10 group-hover:bg-brand-solar transition-colors">
+                                <i data-lucide="settings" class="text-brand-solar group-hover:text-brand-black transition-colors"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4">Mantenimiento y soporte</h4>
+                            <p class="text-white/40 text-sm leading-relaxed mb-8 flex-grow">Aseguramos el rendimiento óptimo de tu sistema con revisiones y soporte técnico.</p>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-brand-solar group-hover:translate-x-2 transition-transform">
+                                Saber más <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="reveal bg-white/5 border border-white/10 p-10 rounded-[2.5rem] group hover:bg-white/10 transition-all cursor-pointer flex flex-col h-full" style="transition-delay: 0.2s;">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-solar/20 flex items-center justify-center mb-10 group-hover:bg-brand-solar transition-colors">
+                                <i data-lucide="shield" class="text-brand-solar group-hover:text-brand-black transition-colors"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4">Asesoría personalizada</h4>
+                            <p class="text-white/40 text-sm leading-relaxed mb-8 flex-grow">Te guiamos paso a paso para que tomes la mejor decisión sin perder tiempo ni dinero.</p>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-brand-solar group-hover:translate-x-2 transition-transform">
+                                Saber más <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TESTIMONIOS -->
+        <section id="testimonios" class="py-32 bg-brand-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20 reveal">
+                    <span class="text-black/40 text-xs font-medium mb-4 block">Experiencias reales</span>
+                    <h2 class="text-4xl md:text-5xl font-bold">Lo que dicen nuestros clientes</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="reveal bg-black/[0.03] p-12 rounded-[3.5rem] border border-black/[0.05] relative h-full">
+                        <i data-lucide="quote" class="text-brand-solar/20 absolute top-10 left-10 w-12 h-12"></i>
+                        <div class="relative z-10">
+                            <p class="text-2xl font-medium leading-relaxed mb-10 italic">
+                                “Pasé de pagar facturas altísimas a ahorrar cada mes. Fue una de las mejores decisiones que tomé.”
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-brand-black/10 flex items-center justify-center font-bold text-xs">C</div>
+                                <div>
+                                    <div class="font-bold text-sm">Cliente Residencial</div>
+                                    <div class="text-[10px] font-medium opacity-40">Energía Limpia</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="reveal bg-black/[0.03] p-12 rounded-[3.5rem] border border-black/[0.05] relative h-full">
+                        <i data-lucide="quote" class="text-brand-solar/20 absolute top-10 left-10 w-12 h-12"></i>
+                        <div class="relative z-10">
+                            <p class="text-2xl font-medium leading-relaxed mb-10 italic">
+                                “La instalación fue rápida y sin problemas. Desde el primer mes ya noté la diferencia.”
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-brand-black/10 flex items-center justify-center font-bold text-xs">D</div>
+                                <div>
+                                    <div class="font-bold text-sm">Dueño de Negocio</div>
+                                    <div class="text-[10px] font-medium opacity-40">Ahorro Comercial</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CTA SECTION -->
+        <section class="max-w-7xl mx-auto px-6 mb-24 reveal">
+            <div class="bg-brand-solar rounded-[4.5rem] p-12 md:p-24 text-brand-black relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-12 opacity-5 scale-150 rotate-12 transition-transform duration-1000 group-hover:rotate-45">
+                    <i data-lucide="sun" class="w-64 h-64"></i>
+                </div>
+                
+                <div class="relative z-10 flex flex-col lg:flex-row gap-16 items-center justify-between">
+                    <div class="max-w-xl text-center lg:text-left">
+                        <h2 class="text-5xl md:text-7xl font-bold leading-[0.9] mb-8">Empieza a ahorrar desde este mes</h2>
+                        <p class="text-brand-black/70 text-xl font-medium mb-10">
+                            Solicita tu cotización gratuita y descubre cuánto puedes reducir en tu factura eléctrica.
+                        </p>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-8">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-brand-black animate-pulse"></div>
+                                <span class="text-xs font-semibold opacity-60 uppercase tracking-widest">Sin compromiso</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-brand-black animate-pulse"></div>
+                                <span class="text-xs font-semibold opacity-60 uppercase tracking-widest">Respuesta en < 24h</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/595XXXXXXXXX" class="flex flex-col items-center gap-6 bg-brand-black text-brand-white px-12 py-10 rounded-[3rem] hover:scale-105 transition-all active:scale-95 text-center group">
+                        <i data-lucide="message-circle" class="w-12 h-12 mb-2 text-brand-solar"></i>
+                        <span class="text-2xl font-bold tracking-tight">Hablar por WhatsApp</span>
+                        <span class="text-xs opacity-50 font-medium tracking-widest uppercase">Asesoría inmediata</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. RODAPIÉ -->
+    <footer class="bg-brand-black text-brand-white py-24 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-20 mb-24">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-8">
+                        <i data-lucide="sun" class="text-brand-solar fill-brand-solar w-6 h-6"></i>
+                        <span class="font-display font-bold text-2xl tracking-tighter">SolarTech</span>
+                    </div>
+                    <p class="text-white/40 text-base max-w-sm mb-10 leading-relaxed">
+                        Líderes en soluciones fotovoltaicas eficientes para un Paraguay sustentable y con energía más económica.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-brand-solar hover:text-brand-black transition-all">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-brand-solar hover:text-brand-black transition-all">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-brand-solar hover:text-brand-black transition-all">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-8 text-xs text-brand-solar uppercase tracking-widest">Contacto</h4>
+                    <ul class="flex flex-col gap-5 text-sm text-white/60">
+                        <li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 opacity-50"></i> +595 XXX XXX XXX</li>
+                        <li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 opacity-50"></i> contacto@solartech.com</li>
+                        <li class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 opacity-50"></i> Ciudad del Este, Paraguay</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-8 text-xs text-brand-solar uppercase tracking-widest">Horarios</h4>
+                    <ul class="flex flex-col gap-5 text-sm text-white/60">
+                        <li>Lun - Vie: 08:00 - 18:00</li>
+                        <li>Sáb: 08:00 - 12:00</li>
+                        <li>Dom: Cerrado</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="h-px w-full bg-white/5 mb-12"></div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-medium tracking-widest text-white/30 uppercase">
+                <div>© 2026 SolarTech - Todos los derechos reservados</div>
+                <div class="flex gap-10">
+                    <a href="#" class="hover:text-brand-solar transition-colors">Privacidad</a>
+                    <a href="#" class="hover:text-brand-solar transition-colors">Términos</a>
+                </div>
+            </div>
+            
+            <h2 class="font-display font-bold text-[18vw] leading-none text-white/[0.03] tracking-tighter text-center mt-20 select-none">
+                SolarTech
+            </h2>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth Scroll for local anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    mobileMenu.classList.add('hidden'); // Close mobile menu if open
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
